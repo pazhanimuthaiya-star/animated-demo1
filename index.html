@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Sweet Surprise for You</title>
+    <style>
+        :root {
+            --dairy-milk-purple: #4b2682;
+            --gold-foil: #d4af37;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #fce4ec;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        /* The Chocolate Container */
+        .chocolate-box {
+            position: relative;
+            width: 300px;
+            height: 450px;
+            cursor: pointer;
+            perspective: 1000px;
+        }
+
+        /* The Birthday Message (Hidden behind) */
+        .message-layer {
+            position: absolute;
+            inset: 0;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            z-index: 1;
+        }
+
+        /* The Wrapper Parts */
+        .wrapper {
+            position: absolute;
+            width: 100%;
+            height: 50%;
+            background-color: var(--dairy-milk-purple);
+            z-index: 2;
+            transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .wrapper-top {
+            top: 0;
+            border-radius: 10px 10px 0 0;
+            align-items: flex-end;
+        }
+
+        .wrapper-bottom {
+            bottom: 0;
+            border-radius: 0 0 10px 10px;
+            align-items: flex-start;
+        }
+
+        .logo-text {
+            color: white;
+            font-weight: bold;
+            font-size: 2rem;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin: 10px;
+        }
+
+        /* Animation Classes */
+        .open .wrapper-top {
+            transform: translateY(-100%) rotateX(20deg);
+        }
+
+        .open .wrapper-bottom {
+            transform: translateY(100%) rotateX(-20deg);
+        }
+
+        h1 { color: #d81b60; margin-bottom: 10px; }
+        p { color: #555; line-height: 1.5; }
+        .heart { color: #e91e63; font-size: 2rem; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="chocolate-box" onclick="unwrap()">
+        <div class="message-layer">
+            <h1>Happy Birthday! 🎂</h1>
+            <p>To the sweetest person in my life.</p>
+            <p>Just like chocolate, you make everything better. I hope your day is as wonderful as you are!</p>
+            <div class="heart">❤️</div>
+        </div>
+
+        <div class="wrapper wrapper-top">
+            <div class="logo-text">DAIRY</div>
+        </div>
+        
+        <div class="wrapper wrapper-bottom">
+            <div class="logo-text">MILK</div>
+        </div>
+    </div>
+
+    <script>
+        function unwrap() {
+            document.querySelector('.chocolate-box').classList.toggle('open');
+        }
+    </script>
+</body>
+</html>
